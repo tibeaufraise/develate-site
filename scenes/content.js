@@ -79,6 +79,7 @@ export function mount(section, signal) {
       <footer class="dv-footer"><div class="dv-footer-top"><div><a class="dv-brand" href="#top">${mark}<span>Develate</span></a>
       <p>Films your training. Counts it. Shows it.</p></div>
       <nav aria-label="Footer"><a href="#film">Film</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#sports">Sports</a><a href="#questions">Questions</a></nav></div>
+      <nav class="dv-legal" aria-label="Legal"><a href="/legal/terms/">Terms</a><a href="/legal/privacy/">Privacy</a><a href="/legal/cookies/">Cookies</a><a href="/legal/acceptable-use/">Community rules</a><a href="/legal/copyright/">Copyright</a><a href="/legal/young-people/">Young people</a><a href="/legal/accessibility/">Accessibility</a><a href="/legal/privacy/#california">Do Not Sell or Share</a><a href="/legal/mentions-legales/" lang="fr">Mentions légales</a><a href="/legal/">All legal pages</a></nav>
       <div class="dv-footer-bottom"><span>© 2026 Develate</span><span>Coming to iPhone</span></div></footer>`;
   }
   return section.querySelector('.dv-stage');

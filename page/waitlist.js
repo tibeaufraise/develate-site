@@ -54,7 +54,7 @@ export function initWaitlist() {
           <p class="dw-error" data-error="email"></p>
           <button class="glass-pill dw-submit" type="submit"><span>Join the waitlist</span><span aria-hidden="true">↗</span></button>
         </form>
-        <p class="dw-note" id="dw-privacy">We’ll send a confirmation code. Then you’re in.</p>
+        <p class="dw-note" id="dw-privacy">We’ll send a confirmation code. Then you’re in. We use your email only for the waitlist and launch news. You must be 13 or older. <a href="/legal/privacy/">Privacy</a> · <a href="/legal/terms/">Terms</a></p>
       </section>
       <section data-step="verify" hidden>
         <p class="dw-lede">${preview ? 'Try any six digits to see what comes next.' : 'We sent six digits to'} <strong class="dw-address"></strong><span class="dw-real-copy">. They work for 15 minutes.</span></p>

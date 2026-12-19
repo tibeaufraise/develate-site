@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000">
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f2efff"/><stop offset=".035" stop-color="#a29cba"/><stop offset=".12" stop-color="#3b394c"/><stop offset=".28" stop-color="#14131c"/><stop offset=".48" stop-color="#585565"/><stop offset=".6" stop-color="#9b96ab"/><stop offset=".68" stop-color="#262331"/><stop offset=".91" stop-color="#13121c"/><stop offset=".98" stop-color="#b3bce3"/><stop offset="1" stop-color="#e3e9ff"/></linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e2d9ff"/><stop offset=".055" stop-color="#ab9ff2"/><stop offset=".2" stop-color="#33294e"/><stop offset=".45" stop-color="#8e7bbb"/><stop offset=".64" stop-color="#534374"/><stop offset=".84" stop-color="#201a30"/><stop offset="1" stop-color="#c3b3ff"/></linearGradient>
+    <linearGradient id="edge"><stop stop-color="#ece7ff"/><stop offset=".12" stop-color="#7d7698"/><stop offset=".5" stop-color="#252137"/><stop offset=".88" stop-color="#aebfe9"/><stop offset="1" stop-color="#fafaff"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#4c3e75" stop-opacity=".25"/><stop offset="1" stop-color="#050507" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1440" height="1000" fill="#050507"/><ellipse cx="880" cy="570" rx="500" ry="370" fill="url(#glow)"/>
+  <g transform="translate(520 345) rotate(-12 280 240) skewX(-9)">
+    <rect width="600" height="132" rx="66" fill="url(#glass)" stroke="url(#edge)" stroke-width="2"/>
+    <rect y="192" width="340" height="132" rx="66" fill="url(#violet)" stroke="url(#edge)" stroke-width="2"/>
+    <rect y="384" width="470" height="132" rx="66" fill="url(#glass)" stroke="url(#edge)" stroke-width="2"/>
+    <g fill="none" stroke="#eeeaff" stroke-width="3" opacity=".7"><path d="M22 46 Q34 13 74 12 H518"/><path d="M22 238 Q34 205 74 204 H260"/><path d="M22 430 Q34 397 74 396 H390"/></g>
+    <g fill="none" stroke="#b5c8ff" stroke-width="2" opacity=".5"><path d="M72 121 H527 Q571 121 585 88"/><path d="M72 313 H267 Q311 313 325 280"/><path d="M72 505 H397 Q441 505 455 472"/></g>
+  </g>
+</svg>

@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Only this site's own files run here. The sha256 is of the import map below: change one, change the other. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DMUMbakyPffSnql8XgUOiWKLXyTzINB6e9E0l4EGHiI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self' https: http://127.0.0.1:8787 http://localhost:8787 blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Develate: films your training, counts it, shows it</title>
+<meta name="description" content="Develate is an iPhone app that films your training, counts your reps and sets, and hands you back ten seconds worth showing your friends. Coming soon. Join the waitlist.">
+<meta name="theme-color" content="#050507">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Develate">
+<meta property="og:title" content="Develate: your hardest set, unveiled.">
+<meta property="og:description" content="Prop up your phone and train. Develate films it, counts it and hands you back ten seconds worth showing.">
+<meta property="og:url" content="https://develate.app/">
+<link rel="canonical" href="https://develate.app/">
+<meta property="og:image" content="https://develate.app/media/wall/phone.webp">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="A phone propped against a kettlebell on a gym floor">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 720'%3E%3Crect width='720' height='720' rx='160' fill='%23050507'/%3E%3Crect x='60' y='102' width='600' height='132' rx='18' fill='%23F6F4FB'/%3E%3Crect x='60' y='294' width='340' height='132' rx='18' fill='%23AB9FF2'/%3E%3Crect x='60' y='486' width='470' height='132' rx='18' fill='%23F6F4FB'/%3E%3C/svg%3E">
+<link rel="preload" href="media/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/wall/squat.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="page/how.css">
+<link rel="stylesheet" href="page/more.css">
+<link rel="stylesheet" href="scenes/scenes.css">
+<script src="config.js"></script>
+<script src="page/boot.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="nav" data-nav>
+  <a class="brand" href="#top" aria-label="Develate, back to the top">
+    <svg class="mark" viewBox="0 0 600 516" aria-hidden="true"><rect width="600" height="132" rx="14"/><rect class="mark-mid" y="192" width="340" height="132" rx="14"/><rect y="384" width="470" height="132" rx="14"/></svg>
+    <span>Develate</span>
+  </a>
+  <button class="btn glass-pill btn-small" type="button" data-waitlist>Join the waitlist</button>
+</header>
+
+<main id="main">
+
+<!-- 1. Hero, wall of sessions, the mark and the meaning of the name -->
+<section id="top" class="top" aria-labelledby="top-h">
+  <div class="top-stage" data-top-stage>
+    <div class="top-pictures">
+      <div class="wall" data-wall aria-hidden="true"></div>
+      <h1 id="top-h" class="hero-h" data-hero-h><span class="hh-a">Your hardest set,</span> <em class="hh-b">unveiled.</em></h1>
+      <figure class="hero-card" data-hero-card>
+        <div class="hc-pics" data-hc-pics>
+          <img class="is-on" src="media/wall/squat.webp" width="760" height="1351" alt="A woman squats under a loaded barbell in a dim gym, filmed by her phone" fetchpriority="high" decoding="async">
+        </div>
+        <figcaption class="cl">
+          <span class="cl-sport"><i></i><span data-hc-sport>Gym</span></span>
+          <b class="cl-time" data-hc-time>37:54</b>
+          <span class="cl-when" data-hc-when>Tuesday, 6:02 am</span>
+        </figcaption>
+        <span class="hc-ghost" aria-hidden="true">Your hardest set,</span>
+      </figure>
+    </div>
+
+    <p class="lede" data-hero-fade>Prop up your phone and train. Develate films it, counts it and hands you back ten seconds worth showing.</p>
+    <div class="hero-cta" data-hero-fade data-hero-cta>
+      <button class="btn glass-pill" type="button" data-waitlist>Join the waitlist <span class="arr" aria-hidden="true">↗</span></button>
+      <span class="badge"><svg viewBox="0 0 14 22" aria-hidden="true"><rect x="1" y="1" width="12" height="20" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="5" y="3.3" width="4" height="1.5" rx=".75" fill="currentColor"/></svg>Coming to iPhone</span>
+    </div>
+
+    <div class="unveil" data-unveil>
+      <div class="unveil-mark" data-unveil-mark aria-hidden="true">
+        <div class="mark-glass" data-scene="mark"></div>
+        <div class="mark-css"><i></i><i></i><i></i></div>
+      </div>
+      <div class="unveil-copy">
+        <p class="unveil-word"><span class="uw-word" data-rise>de·ve·late</span> <span class="uw-kind" data-rise>verb</span></p>
+        <p class="unveil-means" data-words>to <b>unveil</b>; to bring your work into the open.</p>
+        <p class="unveil-from" data-rise>from Latin <i lang="la">develare</i></p>
+        <h2 class="unveil-line"><span data-words>Nobody sees the 6&nbsp;a.m. set.</span> <span data-words>Develate <em>unveils</em> it.</span></h2>
+      </div>
+    </div>
+
+    <p class="scroll-hint" data-scroll-hint aria-hidden="true"><i></i>Scroll</p>
+  </div>
+</section>
+
+<!-- 2. One shot -->
+<section id="film" class="film" aria-labelledby="film-h">
+  <div class="film-stage" data-film-stage>
+    <h2 id="film-h" class="sr-only">One app. Every sport.</h2>
+    <canvas class="film-canvas" data-film-canvas role="img" aria-label="A short film of the sports Develate follows, played by scrolling."></canvas>
+    <i class="film-shade" aria-hidden="true"></i>
+    <div class="film-caps" data-film-caps></div>
+    <i class="film-out" data-film-out aria-hidden="true"></i>
+    <div class="film-stills" data-film-stills>
+      <p class="film-stills-end">One app. Every sport.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. How it works -->
+<section id="how" class="how" aria-labelledby="how-h">
+  <h2 id="how-h" class="how-label">How it works</h2>
+
+  <article class="ch ch1" data-ch1 aria-labelledby="ch1-h">
+    <div class="ch-stage">
+      <div class="ch1-copy">
+        <header class="ch-head"><h3 class="ch-title" id="ch1-h"><span class="num">01</span><i class="ch-bars" data-ch-bars aria-hidden="true"><b></b><b></b><b></b></i><span>Film</span></h3></header>
+        <div class="states" data-states>
+          <div class="state is-on"><h4>Put it down, it films.</h4><p>Stand your phone against a bench. The front camera finds you and starts.</p></div>
+          <div class="state"><h4>The screen goes dark. The camera doesn't.</h4><p>Five seconds in, the display dims to save your battery. It keeps filming.</p></div>
+          <div class="state"><h4>Pick it up, it waits.</h4><p>Move to the next station and the filming waits with you. Nobody wants footage of the floor.</p></div>
+        </div>
+      </div>
+      <div class="ch1-device" data-rec-wrap>
+        <div class="phone" data-rec role="img" aria-label="The Develate filming screen: a timer running over the camera picture, a split button and a record button.">
+          <div class="phone-screen rec">
+            <img class="rec-feed" src="media/wall/deadlift.webp" width="760" height="1351" loading="lazy" decoding="async" alt="">
+            <img class="rec-feed rec-floor" src="media/wall/walkin.webp" width="760" height="1351" loading="lazy" decoding="async" alt="">
+            <i class="rec-shade"></i>
+            <i class="phone-island"></i>
+            <div class="rec-top"><span class="rec-status"><i></i><span data-rec-status>Filming</span></span><span class="rec-chip">0.5x</span></div>
+            <b class="rec-time" data-rec-time>17:40</b>
+            <span class="rec-sub">Time so far</span>
+            <div class="rec-bar"><i></i><i></i><i></i></div>
+            <div class="rec-barlab"><span>18:40</span><b>Station 2 · 6:30</b><span>18:58</span></div>
+            <div class="rec-split"><b>Split</b><span>Next is split 3</span></div>
+            <div class="rec-ctl">
+              <span class="rec-btn"><svg viewBox="0 0 20 20"><rect x="5" y="4" width="3.4" height="12" rx="1"/><rect x="11.6" y="4" width="3.4" height="12" rx="1"/></svg><em>Pause</em></span>
+              <span class="rec-main"><i></i></span>
+              <span class="rec-btn"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><em>Log set</em></span>
+            </div>
+            <div class="rec-dim"><b data-rec-dimtime>37:54</b><span>Tap to wake</span></div>
+          </div>
+        </div>
+        <div class="notice n1 is-on" data-notice><span class="notice-ico"><svg viewBox="0 0 20 20"><rect x="2.5" y="5.5" width="10.5" height="9" rx="2.2"/><path d="M13.6 8.6 17.5 6.4v7.2l-3.9-2.2z"/></svg></span><p><b>Filming</b>The front camera found you</p></div>
+        <div class="notice n2" data-notice><span class="notice-ico"><svg viewBox="0 0 20 20"><path d="M15.6 12.3A6.6 6.6 0 0 1 7.7 4.4a6.6 6.6 0 1 0 7.9 7.9z"/></svg></span><p><b>Display dimmed</b>Still filming</p></div>
+        <div class="notice n3" data-notice><span class="notice-ico"><svg viewBox="0 0 20 20"><rect x="5" y="4" width="3.4" height="12" rx="1"/><rect x="11.6" y="4" width="3.4" height="12" rx="1"/></svg></span><p><b>Waiting</b>Carries on at the next station</p></div>
+      </div>
+      <ol class="strip" data-strip aria-hidden="true">
+        <li class="is-on"><i><b></b></i>It films</li>
+        <li><i><b></b></i>It dims</li>
+        <li><i><b></b></i>It waits</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="ch ch2" data-ch2 aria-labelledby="ch2-h">
+    <div class="ch-stage">
+      <header class="ch-head">
+        <h3 class="ch-title" id="ch2-h"><span class="num">02</span><i class="ch-bars" data-ch-bars aria-hidden="true"><b></b><b></b><b></b></i><span>Count</span></h3>
+        <nav class="tabs" aria-label="Count">
+          <a class="tab is-on" href="#count-sets" data-tab="0">Your sets</a>
+          <a class="tab" href="#count-numbers" data-tab="1">Your numbers</a>
+        </nav>
+      </header>
+      <div class="ch-track" data-track>
+        <div class="panel panel-sets" id="count-sets">
+          <div class="cnt-device">
+            <div class="phone">
+              <div class="phone-screen cnt" data-cnt>
+                <div class="cnt-view">
+                  <video data-cnt-video muted loop playsinline preload="none" poster="media/count-poster.webp" data-src="media/count.mp4" width="540" height="960" aria-label="An athlete does five kettlebell deadlifts while fine lines follow their joints and a counter goes up with every rep."></video>
+                  <canvas class="cnt-pose" data-cnt-pose aria-hidden="true"></canvas>
+                  <i class="phone-island"></i>
+                  <div class="rec-top"><span class="rec-status"><i></i><span>Filming</span></span><span class="rec-chip" data-cnt-set>Set 1</span></div>
+                </div>
+                <div class="cnt-hud" aria-hidden="true">
+                  <p class="cnt-name" data-cnt-name><span class="is-on">Reading the movement</span><span>Kettlebell deadlift</span></p>
+                  <p class="cnt-reps"><b data-cnt-reps>0</b><span>reps</span></p>
+                </div>
+              </div>
+            </div>
+            <div class="setlist glass" aria-hidden="true">
+              <p class="setlist-h">Today</p>
+              <ol data-cnt-sets>
+                <li><span>Set 1</span><b>5 reps</b><i>Kettlebell deadlift</i></li>
+                <li><span>Set 2</span><b>5 reps</b><i>Kettlebell deadlift</i></li>
+                <li><span>Set 3</span><b>5 reps</b><i>Kettlebell deadlift</i></li>
+              </ol>
+            </div>
+          </div>
+          <div class="copy">
+            <p class="kicker">Your sets</p>
+            <h4>It counts, so you don't.</h4>
+            <ul class="ticks">
+              <li>Recognises the exercise from how you move</li>
+              <li>Counts your reps and sets as you go</li>
+              <li>Everything stays on your phone while it looks</li>
+              <li>Wrong guess? Change it afterwards in a tap</li>
+            </ul>
+          </div>
+        </div>
+        <div class="panel panel-nums" id="count-numbers">
+          <div class="copy">
+            <p class="kicker">Your numbers</p>
+            <h4>Every week, added up.</h4>
+            <ul class="ticks">
+              <li>Weight, reps and records for each lift</li>
+              <li>Splits and pace for everything else, heart rate with Apple Health</li>
+              <li>A streak that asks for days, not hours</li>
+            </ul>
+          </div>
+          <div class="nums" data-nums role="img" aria-label="A week in Develate: 3 hours 42 minutes over 5 sessions, heaviest lift 87.5 kilograms, a bar for each day, a calendar of the days trained and a streak of 4 weeks in a row.">
+            <div class="nums-top">
+              <p class="nums-big"><span>This week</span><b data-count="222" data-as="hm">3h 42m</b></p>
+              <p><span>Sessions</span><b data-count="5">5</b></p>
+              <p><span>Heaviest</span><b data-count="87.5" data-as="kg">87.5 kg</b></p>
+            </div>
+            <div class="nums-body">
+              <div class="bars" data-bars>
+                <span style="--h:.42"><i></i><em>M</em></span>
+                <span style="--h:.66;--g:.3"><i></i><em>T</em></span>
+                <span style="--h:0"><i></i><em>W</em></span>
+                <span style="--h:.58"><i></i><em>T</em></span>
+                <span style="--h:1;--g:.42"><i></i><em>F</em></span>
+                <span style="--h:.8;--g:1"><i></i><em>S</em></span>
+                <span style="--h:.36"><i></i><em>S</em></span>
+              </div>
+              <div class="cal" data-cal></div>
+            </div>
+            <div class="nums-foot">
+              <p class="legend"><span><i></i>Gym</span><span><i class="l2"></i>Everything else</span></p>
+              <p class="streak"><b data-count="4">4</b> weeks in a row</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="ch ch3" data-ch3 aria-labelledby="ch3-h">
+    <div class="ch-stage">
+      <header class="ch-head">
+        <h3 class="ch-title" id="ch3-h"><span class="num">03</span><i class="ch-bars" data-ch-bars aria-hidden="true"><b></b><b></b><b></b></i><span>Post</span></h3>
+        <nav class="tabs" aria-label="Post">
+          <a class="tab is-on" href="#post-friends" data-tab="0">With friends</a>
+          <a class="tab" href="#post-yours" data-tab="1">Make it yours</a>
+        </nav>
+      </header>
+      <div class="sheets">
+        <div class="sheet sheet-friends" id="post-friends" data-sheet-a>
+          <div class="copy">
+            <p class="kicker">With friends</p>
+            <h4>Your friends see you show up.</h4>
+            <p class="body">Sessions land in your friends' feed. Cheer them on, compare weeks, train as a group.</p>
+            <div class="toast glass" aria-hidden="true">
+              <svg class="mark" viewBox="0 0 600 516"><rect width="600" height="132" rx="14"/><rect class="mark-mid" y="192" width="340" height="132" rx="14"/><rect y="384" width="470" height="132" rx="14"/></svg>
+              <p><span>Develate · now</span><b>Mila cheered your bench day</b></p>
+            </div>
+          </div>
+          <div class="duo" data-duo>
+            <div class="phone duo-back"><div class="phone-screen"><img src="media/app/life-group.webp" width="794" height="1738" loading="lazy" decoding="async" alt="A group screen in the app: one week, all of us, 685 of 600 minutes trained together"></div></div>
+            <div class="phone duo-front"><div class="phone-screen"><img src="media/app/feed-3-gym-kudos.webp" width="794" height="1738" loading="lazy" decoding="async" alt="The friends feed in the app: a bench day session with its time, heart rate, song and cheers"></div></div>
+          </div>
+        </div>
+        <div class="sheet sheet-yours" id="post-yours" data-sheet-b>
+          <div class="clip" data-clip>
+            <img src="media/wall/swing.webp" width="760" height="1351" loading="lazy" decoding="async" alt="A woman swings a kettlebell on a rooftop at sunrise">
+            <i class="clip-shade"></i>
+            <div class="clip-top"><i class="clip-bar"><b></b></i><span>0:10</span></div>
+            <p class="stk stk-when" data-stk="when" aria-label="Time sticker">Tuesday, 6:02 am</p>
+            <p class="stk stk-len is-on" data-stk="len" aria-label="Length sticker"><b>37:54</b><span>Kettlebells</span></p>
+            <div class="stk stk-splits" data-stk="splits" aria-label="Splits sticker"><p><span>Swings</span><i style="--w:.92"></i><b>13:44</b></p><p><span>Deadlift</span><i style="--w:.74"></i><b>11:02</b></p><p><span>Carries</span><i style="--w:.6"></i><b>9:20</b></p></div>
+            <p class="stk stk-song glass" data-stk="song" aria-label="Song sticker"><i class="eq"><b></b><b></b><b></b></i>Chalk and Iron · Koru Static</p>
+            <p class="clip-hint" data-clip-hint aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 2v16M2 10h16M10 2 7.6 4.4M10 2l2.4 2.4M10 18l-2.4-2.4M10 18l2.4-2.4M2 10l2.4-2.4M2 10l2.4 2.4M18 10l-2.4-2.4M18 10l-2.4 2.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Drag to place</p>
+          </div>
+          <div class="copy">
+            <p class="kicker">Make it yours</p>
+            <h4>Ten seconds, your way.</h4>
+            <p class="body">Add the time, the length, your splits and the song you trained to. Then post it, or keep it to yourself.</p>
+            <div class="picker" role="group" aria-label="Stickers on the clip" data-picker>
+              <button type="button" class="pick" aria-pressed="false" data-pick="when"><span class="pick-art"><em>6:02 am</em></span>Time</button>
+              <button type="button" class="pick" aria-pressed="true" data-pick="len"><span class="pick-art"><b>37:54</b></span>Length</button>
+              <button type="button" class="pick" aria-pressed="false" data-pick="splits"><span class="pick-art"><i class="mini"><u style="--w:.9"></u><u style="--w:.7"></u><u style="--w:.55"></u></i></span>Splits</button>
+              <button type="button" class="pick" aria-pressed="false" data-pick="song"><span class="pick-art"><i class="eq"><b></b><b></b><b></b></i></span>Song</button>
+            </div>
+            <p class="picker-note">Press one to put it on the clip, then drag it where you want it. Arrow keys move it too.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- 4. The line, and what it knows -->
+<section class="line" aria-labelledby="line-h">
+  <h2 id="line-h" class="line-text" data-line>Nobody claps at 6&nbsp;a.m. Your friends <em>will.</em></h2>
+  <div class="rows" data-rows>
+    <p class="sr-only">Some of the exercises and sports Develate knows:</p>
+    <ul class="row row-a">
+      <li><img src="media/wall/s/bench.webp" alt="" width="44" height="44" loading="lazy" decoding="async">Bench press</li>
+      <li><img src="media/wall/s/squat.webp" alt="" width="44" height="44" loading="lazy" decoding="async">Back squat</li>
+      <li><img src="media/wall/s/deadlift.webp" alt="" width="44" height="44" loading="lazy" decoding="async">Deadlift</li>
+      <li><img src="media/wall/s/pullup.webp" alt="" width="44" height="44" loading="lazy" decoding="async">Pull-up</li>
+      <li><img src="media/wall/s/pushup.webp" alt="" width="44" height="44" loading="lazy" decoding="async">Push-up</li>
+      <li><img src="media/wall/s/pulldown.webp" alt="" width="44" height="44" loading="lazy" decoding="async">Lat pulldown</li>
+      <li><img src="media/wall/s/press.webp" alt="" width="44" height="44" loading="lazy" decoding="async">Overhead press</li>
+      <li><img src="media/wall/s/curl.webp" alt="" width="44" height="44" loading="lazy" decoding="async">Biceps curl</li>
+      <li><img src="media/wall/s/lunge.webp" alt="" width="44" height="44" loading="lazy" decoding="async">Lunge</li>
+      <li><img src="media/wall/s/swing.webp" alt="" width="44" height="44" loading="lazy" decoding="async">Kettlebell swing</li>
+      <li><img src="media/wall/s/row.webp" alt="" width="44" height="44" loading="lazy" decoding="async">Seated row</li>
+      <li><img src="media/wall/s/ropes.webp" alt="" width="44" height="44" loading="lazy" decoding="async">Battle ropes</li>
+    </ul>
+    <ul class="row row-b">
+      <li><img src="media/wall/s/track.webp" alt="" width="44" height="44" loading="lazy" decoding="async">Running</li>
+      <li><img src="media/wall/s/swim.webp" alt="" width="44" height="44" loading="lazy" decoding="async">Swimming</li>
+      <li><img src="media/wall/s/trainer.webp" alt="" width="44" height="44" loading="lazy" decoding="async">Cycling</li>
+      <li><img src="media/wall/s/boxing.webp" alt="" width="44" height="44" loading="lazy" decoding="async">Boxing</li>
+      <li><img src="media/wall/s/climb.webp" alt="" width="44" height="44" loading="lazy" decoding="async">Climbing</li>
+      <li><img src="media/wall/s/yoga.webp" alt="" width="44" height="44" loading="lazy" decoding="async">Yoga</li>
+      <li><img src="media/wall/s/football.webp" alt="" width="44" height="44" loading="lazy" decoding="async">Football</li>
+      <li><img src="media/wall/s/court.webp" alt="" width="44" height="44" loading="lazy" decoding="async">Basketball</li>
+      <li><img src="media/wall/s/tennis.webp" alt="" width="44" height="44" loading="lazy" decoding="async">Tennis</li>
+      <li><img src="media/wall/s/row60.webp" alt="" width="44" height="44" loading="lazy" decoding="async">Rowing</li>
+      <li><img src="media/wall/s/judo.webp" alt="" width="44" height="44" loading="lazy" decoding="async">Martial arts</li>
+      <li><img src="media/wall/s/ridge.webp" alt="" width="44" height="44" loading="lazy" decoding="async">Trail running</li>
+      <li><img src="media/wall/s/mtb.webp" alt="" width="44" height="44" loading="lazy" decoding="async">Mountain biking</li>
+      <li><img src="media/wall/s/dance.webp" alt="" width="44" height="44" loading="lazy" decoding="async">Dance</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Glass kettlebell (scenes) -->
+<section id="glass" data-scene="glass"><h2>See straight through the work.</h2></section>
+
+<!-- 5. Bento -->
+<section id="features" class="bento-sec" aria-labelledby="features-h">
+  <header class="bento-head">
+    <h2 id="features-h">Made for the gym floor. <span>And everywhere else you sweat.</span></h2>
+  </header>
+  <div class="bento" data-bento>
+    <article class="bc bc-left">
+      <img class="bc-media" src="media/wall/walkin.webp" width="760" height="1351" loading="lazy" decoding="async" alt="Someone crosses a gym floor with a bag, lights streaking behind them">
+      <i class="bc-scrim"></i>
+      <div class="bc-body">
+        <p class="bc-tag">Stations</p>
+        <div class="bc-foot">
+          <h3>Move around. It keeps up.</h3>
+          <p class="station glass" aria-hidden="true"><span class="station-bar"><i></i><i></i><i></i></span><span class="station-lab"><b>Station 2</b> 6:30</span></p>
+        </div>
+      </div>
+    </article>
+    <article class="bc bc-comm">
+      <img class="bc-media" src="media/wall/crew.webp" width="760" height="1351" loading="lazy" decoding="async" alt="Four people running on a wet street at night, one looking back and smiling">
+      <i class="bc-scrim"></i>
+      <div class="bc-body">
+        <p class="bc-tag">Groups</p>
+        <h3>One week. All of us.</h3>
+        <p class="pill glass" aria-hidden="true"><b>685</b> of 600 minutes together</p>
+      </div>
+    </article>
+    <article class="bc bc-hand">
+      <img class="bc-media" src="media/wall/phone.webp" width="1600" height="900" loading="lazy" decoding="async" alt="A phone propped against a kettlebell on a chalk-dusted gym floor">
+      <i class="bc-scrim"></i>
+      <div class="bc-body">
+        <p class="bc-tag">Song</p>
+        <h3>The song you trained to, on the clip.</h3>
+        <p class="song glass" aria-hidden="true"><i class="eq"><b></b><b></b><b></b></i>Chalk and Iron · Koru Static</p>
+      </div>
+    </article>
+    <article class="bc bc-seven">
+      <img class="bc-media" src="media/wall/prism.webp" width="1600" height="900" loading="lazy" decoding="async" alt="">
+      <i class="bc-scrim"></i>
+      <div class="bc-body">
+        <p class="bc-tag">Rests</p>
+        <p class="bc-stat" aria-hidden="true">1:30</p>
+        <h3>Rests shrink, sets don't.</h3>
+      </div>
+    </article>
+    <article class="bc bc-text">
+      <div class="bc-body">
+        <p class="bc-tag">Private</p>
+        <h3>Yours until you share it.</h3>
+        <p class="bc-copy">You choose each time who sees a session.</p>
+        <fieldset class="seg" data-seg>
+          <legend class="sr-only">Who sees it</legend>
+          <label><input type="radio" name="who" value="me" checked><span>Only me</span></label>
+          <label><input type="radio" name="who" value="friends"><span>Friends</span></label>
+          <label><input type="radio" name="who" value="group"><span>A group</span></label>
+        </fieldset>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Ring of sports (scenes) -->
+<section id="sports" data-scene="ring"><h2>Pick your sport.</h2></section>
+
+<!-- 6. Questions -->
+<section id="questions" class="faq" aria-labelledby="questions-h">
+  <h2 id="questions-h">Questions</h2>
+  <div class="faq-list" data-faq>
+    <details><summary>Is it out yet?</summary><div class="ans"><p>Not yet. It's being built for iPhone. Join the waitlist and you'll hear first.</p></div></details>
+    <details><summary>Do I have to film myself?</summary><div class="ans"><p>No. Turn the camera off and Develate still times your session and keeps your splits.</p></div></details>
+    <details><summary>Does it work with my music?</summary><div class="ans"><p>Yes. It never touches your sound, so your playlist keeps going.</p></div></details>
+    <details><summary>Can it see how much I'm lifting?</summary><div class="ans"><p>No, a camera can't weigh a plate. It fills in what you lifted last time and you change it if it's different.</p></div></details>
+    <details><summary>Who can see my sessions?</summary><div class="ans"><p>You choose each time: only you, your friends, or a group.</p></div></details>
+    <details><summary>Where does the body tracking happen?</summary><div class="ans"><p>On your phone. The pictures used to count reps are looked at there and not sent anywhere.</p></div></details>
+    <details><summary>Which sports?</summary><div class="ans"><p>Gym, running, swimming, cycling and about thirty more. Automatic counting is for the gym.</p></div></details>
+  </div>
+</section>
+
+<!-- Last call and footer (scenes) -->
+<section id="close" data-scene="close"><h2>Let it show.</h2></section>
+
+</main>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script type="module" src="site.js"></script>
+<script type="module" src="scenes/index.js"></script>
+</body>
+</html>

@@ -99,7 +99,7 @@
 /* The control is the only clip. The canvas fills it, even during a press. */
 .glass-pill {
   position: relative; isolation: isolate; overflow: hidden; border: 0; border-radius: 999px;
-  color: #f6f4fb; background: linear-gradient(100deg,#3b2f7e,#6250bc 45%,#4a3aa3);
+  color: #f6f4fb; background: linear-gradient(180deg,#b9aef5a6,#ab9ff261 42%,#ab9ff252 60%,#b9aef58c);
   text-shadow: 0 1px 6px #0b071dcc; box-shadow: 0 8px 26px #0008, 0 0 28px #ab9ff230;
   transition: transform .25s cubic-bezier(.22,.61,.36,1);
 }

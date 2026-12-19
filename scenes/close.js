@@ -10,8 +10,9 @@ const PILL_LUMINANCE = .15;
 const HALF_WIDTH = 3, HALF_HEIGHT = 2.58, RADIUS = .66, LENGTHS = [6, 3.4, 4.7];
 export function createGlass({ renderer, pill = false }) {
   const scene = new THREE.Scene();
-  // A button is never empty glass: the moving light is added to a floor of violet.
-  scene.background = new THREE.Color(pill ? '#35267c' : '#000000');
+  // A button is never empty glass: the moving light is added to a dark floor with lavender in it,
+  // tinted glass like the mark's middle bar, never a painted purple.
+  scene.background = new THREE.Color(pill ? '#211b4d' : '#000000');
   const camera = new THREE.OrthographicCamera(-HALF_WIDTH, HALF_WIDTH, HALF_HEIGHT, -HALF_HEIGHT, .1, 40);
   camera.position.z = 12;
   const disposeStudio = studio(renderer, scene), moving = veil();
@@ -24,7 +25,7 @@ export function createGlass({ renderer, pill = false }) {
     const tinted = index === 1 || pill;
     const outer = new THREE.Mesh(geometry, glassMaterial({
       thickness: pill ? 1.1 : .28, dispersion: 3, roughness: .02, ior: pill ? 1.42 : 1.3, envMapIntensity: pill ? 0 : .3, clearcoat: pill ? 0 : .35, specularIntensity: pill ? 0 : 1,
-      attenuationColor: new THREE.Color(pill ? '#ab94ff' : tinted ? '#b7abf5' : '#eef0ff'), attenuationDistance: pill ? 1.1 : tinted ? 3.2 : 12,
+      attenuationColor: new THREE.Color(pill ? '#b7abf5' : tinted ? '#b7abf5' : '#eef0ff'), attenuationDistance: pill ? 2.4 : tinted ? 3.2 : 12,
     }));
     const shell = new THREE.Mesh(geometry, shellMaterial);
     shell.scale.setScalar(1.008); shell.renderOrder = 2;
@@ -132,7 +133,7 @@ export function createGlass({ renderer, pill = false }) {
         bar.position.set(cx - up * Math.tan(tiltX) * Math.sin(tiltY), up / Math.cos(tiltX), 0);
       });
       const light = moving?.read();
-      if (light && glow.material.map !== light) { glow.material.map = light; glow.material.color.set(pill ? '#d8c8ff' : '#7a6c94'); glow.material.needsUpdate = true; }
+      if (light && glow.material.map !== light) { glow.material.map = light; glow.material.color.set(pill ? '#cbc2ee' : '#7a6c94'); glow.material.needsUpdate = true; }
       // The veil's bright band always crosses the glass, whatever the size of the view.
       const cover = Math.max(halfWidth * 2 / 16, halfHeight * 2 / 9) * (pill ? 1.2 : 1.12);
       glow.scale.set(cover * (pill ? 1 : 1.25), cover * (pill ? 1.7 : around ? 1.25 : 3.6), 1);

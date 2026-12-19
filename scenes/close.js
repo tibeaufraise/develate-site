@@ -23,8 +23,8 @@ export function createGlass({ renderer, pill = false }) {
     geometry.rotateZ(Math.PI / 2);
     const tinted = index === 1 || pill;
     const outer = new THREE.Mesh(geometry, glassMaterial({
-      thickness: 1.1, dispersion: 3, roughness: .02, ior: 1.42, envMapIntensity: pill ? 0 : .3, clearcoat: pill ? 0 : .35, specularIntensity: pill ? 0 : 1,
-      attenuationColor: new THREE.Color(pill ? '#ab94ff' : tinted ? '#9c86ff' : '#e5e7ff'), attenuationDistance: tinted ? 1.1 : 8,
+      thickness: pill ? 1.1 : .28, dispersion: 3, roughness: .02, ior: pill ? 1.42 : 1.3, envMapIntensity: pill ? 0 : .3, clearcoat: pill ? 0 : .35, specularIntensity: pill ? 0 : 1,
+      attenuationColor: new THREE.Color(pill ? '#ab94ff' : tinted ? '#b7abf5' : '#eef0ff'), attenuationDistance: pill ? 1.1 : tinted ? 3.2 : 12,
     }));
     const shell = new THREE.Mesh(geometry, shellMaterial);
     shell.scale.setScalar(1.008); shell.renderOrder = 2;
@@ -86,12 +86,20 @@ export function createGlass({ renderer, pill = false }) {
         float d = min(outer, middle);
         float coverage = 1. - smoothstep(-.65, .65, d / max(fwidth(d), .00001));
 
-        // Preserve the drifting light's intensity, with a different palette per bar.
-        float light = dot(gl_FragColor.rgb, vec3(.25,.5,.25));
+        // The bars show the glass itself: what it bends, its rim and its highlights. The
+        // outer two are clear; the middle one is the same glass with lavender in it, like
+        // tinted glass, never paint.
+        vec3 seen = gl_FragColor.rgb;
+        float light = dot(seen, vec3(.25,.5,.25));
+        // Clear glass has no colour of its own: only a breath of the light's violet stays.
+        vec3 clear = mix(vec3(light), seen, .22 + .5 * around);
+        // Thin light inside reads as see-through; the rim and the highlights keep their strength.
+        clear *= mix(.62 + .38 * around, 1., smoothstep(.3, .75, light));
         vec3 lavender = vec3(171.,159.,242.) / 255.;
-        vec3 violet = mix(vec3(.25,.12,.64), lavender, min(light / .72, 1.));
-        violet = mix(violet, vec3(.98,.96,1.), smoothstep(.72,1.,light));
-        vec3 glass = middle < outer ? violet : vec3(light);
+        vec3 tinted = mix(seen, light * lavender * 1.3, .7) * mix(.8, 1., smoothstep(.3, .75, light)) + lavender * .03;
+        // Highlights stay white on both.
+        tinted = mix(tinted, seen, smoothstep(.7, 1., light));
+        vec3 glass = middle < outer ? tinted : clear;
         vec2 fade = smoothstep(vec2(0.),vec2(.3,.36),vUv) * smoothstep(vec2(0.),vec2(.3,.36),1.-vUv);
         gl_FragColor.rgb = mix(gl_FragColor.rgb * around * fade.x * fade.y, glass, coverage);
       }`,
@@ -124,7 +132,7 @@ export function createGlass({ renderer, pill = false }) {
         bar.position.set(cx - up * Math.tan(tiltX) * Math.sin(tiltY), up / Math.cos(tiltX), 0);
       });
       const light = moving?.read();
-      if (light && glow.material.map !== light) { glow.material.map = light; glow.material.color.set(pill ? '#d8c8ff' : '#8c7ba6'); glow.material.needsUpdate = true; }
+      if (light && glow.material.map !== light) { glow.material.map = light; glow.material.color.set(pill ? '#d8c8ff' : '#7a6c94'); glow.material.needsUpdate = true; }
       // The veil's bright band always crosses the glass, whatever the size of the view.
       const cover = Math.max(halfWidth * 2 / 16, halfHeight * 2 / 9) * (pill ? 1.2 : 1.12);
       glow.scale.set(cover * (pill ? 1 : 1.25), cover * (pill ? 1.7 : around ? 1.25 : 3.6), 1);

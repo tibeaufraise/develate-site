@@ -25,11 +25,14 @@ export function initWaitlist() {
   const preview = !endpoint
   // On the real site a demo that sends no email would mislead: say so on the buttons instead.
   if (preview && /(^|\.)develate\.app$/.test(location.hostname)) {
-    document.querySelectorAll('[data-waitlist]').forEach(button => {
+    const say = () => document.querySelectorAll('[data-waitlist]').forEach(button => {
       button.textContent = 'Waitlist opens soon'
       button.disabled = true
       button.removeAttribute('data-waitlist')
     })
+    say()
+    // Sections further down the page add their buttons later.
+    new MutationObserver(say).observe(document.body, { childList: true, subtree: true })
     return
   }
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')

@@ -93,8 +93,8 @@
 .dv-mark-canvas, .dv-mark-still { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .dv-mark-canvas { display: block; background: #000; visibility: hidden; }
 .dv-mark-still { display: grid; grid-template-rows: repeat(3, 25.5814%); gap: 11.6279%; }
-.dv-mark-still i { display: block; border-radius: 999px; border: 1px solid #ffffffb0; background: linear-gradient(168deg,#ffffff80 0%,#242424 18%,#0a0a0a 46%,#797979 79%,#fff 99%); box-shadow: inset 0 2px 3px #fff8, inset 0 -3px 8px #ffffff55; }
-.dv-mark-still i:nth-child(2) { width: 56.6667%; background: linear-gradient(165deg,#efe9ff,#ab9ff2 23%,#4924aa 48%,#ab9ff2 84%,#fff); }
+.dv-mark-still i { display: block; border-radius: 999px; border: 1px solid #ffffffb0; background: linear-gradient(180deg,#ffffff59 0%,#ffffff14 16%,#ffffff05 46%,#ffffff0d 78%,#ffffff40 100%); box-shadow: inset 0 2px 3px #fff8, inset 0 -3px 8px #ffffff33; }
+.dv-mark-still i:nth-child(2) { width: 56.6667%; background: linear-gradient(180deg,#d9d1ff8c 0%,#ab9ff247 18%,#ab9ff21f 50%,#ab9ff238 80%,#d9d1ff73 100%); }
 .dv-mark-still i:nth-child(3) { width: 78.3333%; }
 /* The control is the only clip. The canvas fills it, even during a press. */
 .glass-pill {

@@ -14,9 +14,13 @@ const FIRST_FILM = {
   ],
 }
 const PLAY_END = 0.93            // share of the scroll that plays the film
+const ENDING_AT = 0.66           // when the film names where its ending starts, the scroll up to here plays what comes before it,
+                                 // and the rest plays the ending: the name gets room of its own and a quick scroll cannot skip it
 const LEAVE = [0.94, 0.995]      // then the last frame sinks into the page's ground, whatever colour it ended on
 const FOLLOW_SECS = 0.16         // how quickly the frame shown closes the gap to the scroll
 const RATE = [45, 80]            // the fastest the film may run, in frames a second (2.5 times its own speed, kept within these)
+const CATCH_UP = 4
+const CATCH_UP_ENDING = 2        // but the name and its lines are never rushed
 const FETCHES_AT_ONCE = 6
 const DECODES_AT_ONCE = 4
 const COARSE_EVERY = 8           // every eighth frame is also kept small, for good, to show while its neighbours decode
@@ -42,7 +46,8 @@ async function readFilm() {
     const captions = (Array.isArray(j.captions) ? j.captions : [])
       .filter(c => c && typeof c.text === 'string' && Number.isFinite(Number(c.from)) && Number.isFinite(Number(c.to)))
       .map(c => ({ from: Number(c.from), to: Number(c.to), text: c.text, side: c.side }))
-    return { fps: Number(j.fps) > 0 ? Number(j.fps) : 24, count, captions, alt: typeof j.alt === 'string' ? j.alt : '', dirs: { wide: 'media/film/wide/', tall: 'media/film/tall/' } }
+    const ending = Math.floor(Number(j.ending))
+    return { fps: Number(j.fps) > 0 ? Number(j.fps) : 24, count, ending: ending > 0 && ending < count - 1 ? ending : 0, captions, alt: typeof j.alt === 'string' ? j.alt : '', dirs: { wide: 'media/film/wide/', tall: 'media/film/tall/' } }
   } catch (err) {
     return FIRST_FILM
   }
@@ -259,7 +264,8 @@ function play(film, section, stage, canvas) {
     if (Math.abs(gap) < 0.02) {
       shown = target
     } else {
-      const reach = rate * dt
+      // More than a second behind the scroll, the film hurries (up to four times), so it is never left unfinished when its section ends.
+      const reach = rate * dt * clamp(Math.abs(gap) / rate, 1, film.ending && shown >= film.ending ? CATCH_UP_ENDING : CATCH_UP)
       shown += clamp(gap * (1 - Math.exp(-dt / FOLLOW_SECS)), -reach, reach)
     }
     if (store) store.aimAt(shown, gap > 0.5 ? 1 : gap < -0.5 ? -1 : 0)
@@ -308,7 +314,9 @@ function play(film, section, stage, canvas) {
   const out = $('[data-film-out]', stage)
   let outAt = -1
   onTravel(section, p => {
-    target = span(p, 0, PLAY_END) * last
+    target = film.ending
+      ? (p <= ENDING_AT ? span(p, 0, ENDING_AT) * film.ending : film.ending + span(p, ENDING_AT, PLAY_END) * (last - film.ending))
+      : span(p, 0, PLAY_END) * last
     const leave = Math.round(span(p, LEAVE[0], LEAVE[1]) * 100) / 100
     if (out && leave !== outAt) { outAt = leave; out.style.opacity = String(leave) }
     wake()
